@@ -8,6 +8,7 @@ import ap.project.model.Paddle;
 import ap.project.view.GameCanvas;
 import java.awt.event.KeyEvent;
 import ap.project.model.Ball;
+import ap.project.model.BrickGrid;
 
 public class Main extends GraphicsProgram {
 
@@ -29,7 +30,8 @@ public class Main extends GraphicsProgram {
         Paddle paddle = new Paddle();
         Ball ball = new Ball();
         ball.placeOn(paddle);
-        GameCanvas view = new GameCanvas(getGCanvas(), paddle, ball);
+        BrickGrid grid = new BrickGrid();
+        GameCanvas view = new GameCanvas(getGCanvas(), paddle, ball, grid);
         GameEngine engine = new GameEngine(paddle, ball, input, view);
         getGCanvas().requestFocus();
         try {
