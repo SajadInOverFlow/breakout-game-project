@@ -15,7 +15,7 @@ public final class GameConfig {
     public static final int BALL_RADIUS = 8;
     public static final double BALL_SPEED = 6.0;
 
-    public static final double LAUNCH_ANGLE_DEGREES = 0.0;
+    public static final double LAUNCH_ANGLE_DEGREES = 85.0;
 
     private GameConfig() {
 

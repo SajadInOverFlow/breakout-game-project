@@ -19,6 +19,8 @@ public class GameEngine {
 
     private GameState state = GameState.READY;
     
+    private final CollisionResolver collisions = new CollisionResolver();
+
     public GameEngine(Paddle paddle, Ball ball , InputState input, GameCanvas view) {
         this.paddle = paddle;
         this.ball = ball;
@@ -55,6 +57,7 @@ public class GameEngine {
             }
         } else if (state == GameState.RUNNING) {
             ball.move();
+            collisions.resolveWalls(ball);
         }
 
         view.render();
