@@ -20,10 +20,11 @@ public class Ball {
         vy = -vy;
     }
 
-    
     public void placeOn(Paddle paddle) {
-        x = paddle.getPADDLE_LOC_X() + paddle.getWidth()/2 ;
-        y = paddle.getHeight();
+        x = paddle.getPADDLE_LOC_X() + paddle.getWidth() / 2.0 - GameConfig.BALL_RADIUS;
+        y = paddle.getPADDLE_LOC_Y() - 2 * GameConfig.BALL_RADIUS;
+        vx = 0;
+        vy = 0;
     }
 
     public double getX() {
@@ -50,7 +51,6 @@ public class Ball {
         this.vx = vx;
     }
 
-
     public double getVY() {
         return vy;
     }
@@ -58,7 +58,6 @@ public class Ball {
     public void setVY(double vy) {
         this.vy = vy;
     }
-
 
     public int getRadius() {
         return GameConfig.BALL_RADIUS;
