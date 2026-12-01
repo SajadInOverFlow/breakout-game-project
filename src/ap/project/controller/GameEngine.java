@@ -18,10 +18,12 @@ public class GameEngine {
     private final GameCanvas view;
 
     private GameState state = GameState.READY;
-    
+
     private final CollisionResolver collisions = new CollisionResolver();
 
-    public GameEngine(Paddle paddle, Ball ball , InputState input, GameCanvas view) {
+    private int lives = GameConfig.INITIAL_LIVES;
+
+    public GameEngine(Paddle paddle, Ball ball, InputState input, GameCanvas view) {
         this.paddle = paddle;
         this.ball = ball;
         this.input = input;
@@ -59,9 +61,21 @@ public class GameEngine {
             ball.move();
             collisions.resolveWalls(ball);
             collisions.resolvePaddle(ball, paddle);
+            if (collisions.isBelowFloor(ball))
+                loseLife();
 
         }
 
         view.render();
+    }
+
+    private void loseLife() {
+        lives--;
+        if (lives > 0) {
+            state = GameState.READY;
+            ball.placeOn(paddle);
+        } else {
+            state = GameState.GAME_OVER;
+        }
     }
 }

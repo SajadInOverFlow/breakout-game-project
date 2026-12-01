@@ -17,6 +17,7 @@ public final class GameConfig {
 
     public static final double LAUNCH_ANGLE_DEGREES = 30.0;
     public static final double MAX_BOUNCE_ANGLE_DEGREES = 60.0;
+    public static final int INITIAL_LIVES = 3;
 
 
     private GameConfig() {

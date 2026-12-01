@@ -7,6 +7,11 @@ import ap.project.model.Paddle;
 
 public class CollisionResolver {
 
+
+    public boolean isBelowFloor(Ball ball) {
+        return ball.getY() + 2 * ball.getRadius() > GameConfig.CANVAS_HIGHT;
+    }
+
     public void resolveWalls(Ball ball) {
         double maxX = GameConfig.CANVAS_WIDTH - 2 * ball.getRadius();
 
