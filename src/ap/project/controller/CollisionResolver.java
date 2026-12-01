@@ -26,7 +26,7 @@ public class CollisionResolver {
     }
 
     public void resolvePaddle(Ball ball, Paddle paddle) {
-        if (ball.getVX() < 0 && overlaps(ball, paddle)) {
+        if (ball.getVY() > 0 && overlaps(ball, paddle)) {
             bounceOffPaddle(ball, paddle);
         }
         
