@@ -28,6 +28,7 @@ public class Main extends GraphicsProgram {
         Paddle paddle = new Paddle();
         GameCanvas view = new GameCanvas(getGCanvas(), paddle);
         GameEngine engine = new GameEngine(paddle, input, view);
+        getGCanvas().requestFocus();
         try {
             engine.runLoop();
         } catch (InterruptedException e) {
