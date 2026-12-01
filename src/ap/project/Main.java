@@ -29,8 +29,8 @@ public class Main extends GraphicsProgram {
         Paddle paddle = new Paddle();
         Ball ball = new Ball();
         ball.placeOn(paddle);
-        GameCanvas view = new GameCanvas(getGCanvas(), paddle ,ball);
-        GameEngine engine = new GameEngine(paddle, ball , input, view);
+        GameCanvas view = new GameCanvas(getGCanvas(), paddle, ball);
+        GameEngine engine = new GameEngine(paddle, ball, input, view);
         getGCanvas().requestFocus();
         try {
             engine.runLoop();
@@ -45,6 +45,8 @@ public class Main extends GraphicsProgram {
             input.setLeftHeld(true);
         } else if (e.getKeyCode() == KeyEvent.VK_RIGHT) {
             input.setRightHeld(true);
+        } else if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+            input.requestLaunch();
         }
     }
 

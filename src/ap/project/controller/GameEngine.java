@@ -4,6 +4,7 @@ import ap.project.model.Ball;
 import ap.project.model.GameConfig;
 import ap.project.model.Paddle;
 import ap.project.view.GameCanvas;
+import ap.project.model.GameState;
 
 public class GameEngine {
 
@@ -16,6 +17,8 @@ public class GameEngine {
     private final InputState input;
     private final GameCanvas view;
 
+    private GameState state = GameState.READY;
+    
     public GameEngine(Paddle paddle, Ball ball , InputState input, GameCanvas view) {
         this.paddle = paddle;
         this.ball = ball;
@@ -43,7 +46,16 @@ public class GameEngine {
         if (input.isRightHeld() && !input.isLeftHeld()) {
             paddle.moveRight();
         }
-        ball.placeOn(paddle);
+        boolean launch = input.consumeLaunchRequest();
+        if (state == GameState.READY) {
+            ball.placeOn(paddle);
+            if (launch) {
+                ball.launch();
+                state = GameState.RUNNING;
+            }
+        } else if (state == GameState.RUNNING) {
+            ball.move();
+        }
 
         view.render();
     }

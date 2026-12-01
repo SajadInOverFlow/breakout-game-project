@@ -62,4 +62,10 @@ public class Ball {
     public int getRadius() {
         return GameConfig.BALL_RADIUS;
     }
+
+        public void launch() {
+        double angle = Math.toRadians(GameConfig.LAUNCH_ANGLE_DEGREES);
+        vx = GameConfig.BALL_SPEED * Math.sin(angle);
+        vy = -GameConfig.BALL_SPEED * Math.cos(angle);
+    }
 }

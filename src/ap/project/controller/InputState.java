@@ -1,5 +1,8 @@
 package ap.project.controller;
 
+import java.util.concurrent.atomic.AtomicBoolean;
+
+
 
 public class InputState {
 
@@ -20,5 +23,15 @@ public class InputState {
 
     public boolean isRightHeld() {
         return rightHeld;
+    }
+
+    private final AtomicBoolean launchRequested = new AtomicBoolean();
+
+    public void requestLaunch() {
+        launchRequested.set(true);
+    }
+
+    public boolean consumeLaunchRequest() {
+        return launchRequested.getAndSet(false);
     }
 }
