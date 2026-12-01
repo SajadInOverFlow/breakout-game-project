@@ -8,8 +8,12 @@ public final class GameConfig {
 
     public static final int PADDLE_HIGHT=15;
     public static final int PADDLE_WIDTH=100;
-    public static final int PADDLE_SPEED= 8; //11;
+    public static final int PADDLE_SPEED= 8;
     public static final int PADDLE_LOC_Y = 545;
+
+
+    public static final int BALL_RADIUS = 8;
+    public static final double BALL_SPEED = 6.0;
 
     private GameConfig() {
 
