@@ -2,9 +2,9 @@ package ap.project;
 
 import acm.program.GraphicsProgram;
 import ap.project.model.GameConfig;
+import ap.project.model.Paddle;
 import ap.project.view.GameCanvas;
 
-/** Entry point. Opens an empty window to prove the environment works. */
 public class Main extends GraphicsProgram {
 
     public static void main(String[] args) {
@@ -20,7 +20,8 @@ public class Main extends GraphicsProgram {
     @Override
     public void run() {
         fixCanvasSize();
-        new GameCanvas(getGCanvas());
+        Paddle paddle = new Paddle();
+        new GameCanvas(getGCanvas() , paddle);
     }
 
     private void fixCanvasSize() {

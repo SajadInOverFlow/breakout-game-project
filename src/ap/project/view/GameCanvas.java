@@ -31,14 +31,13 @@ public class GameCanvas {
     }
 
     private void addPaddle() {
-        GRect paddle = new GRect(0, 0, GameConfig.PADDLE_WIDTH, GameConfig.PADDLE_HIGHT);
-        paddle.setFilled(true);
-        paddle.setColor(Color.ORANGE);
-        canvas.add(paddle);
+        paddleShape.setFilled(true);
+        paddleShape.setColor(PADDLE_COLOR);
+        canvas.add(paddleShape);
     }
 
     private void render() {
-        paddleShape.setLocation(paddleShape.getHeight(), paddleShape.getWidth());
+                paddleShape.setLocation(paddle.getPADDLE_LOC_X(), paddle.getPADDLE_LOC_Y());
     }
 
 }
