@@ -30,4 +30,12 @@ public class BrickGrid {
         }
         return true;
     }
+
+    public void restoreAll() {
+        for (Brick brick : bricks) {
+            if (brick.isDestroyed()) {
+                brick.restore();
+            }
+        }
+    }
 }

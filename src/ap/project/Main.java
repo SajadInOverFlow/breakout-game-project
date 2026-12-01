@@ -65,6 +65,8 @@ public class Main extends GraphicsProgram {
             input.setRightHeld(false);
         } else if (e.getKeyCode() == KeyEvent.VK_P) {
             input.releasePause();
+        } else if (e.getKeyCode() == KeyEvent.VK_R) {
+            input.requestRestart();
         }
     }
 

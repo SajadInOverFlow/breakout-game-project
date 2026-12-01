@@ -5,7 +5,7 @@ public class Paddle {
     private double PADDLE_LOC_X;
 
     public Paddle() {
-        PADDLE_LOC_X = (GameConfig.CANVAS_WIDTH - GameConfig.PADDLE_WIDTH) / 2;
+        reset();
     }
 
     public void moveLeft() {
@@ -17,12 +17,13 @@ public class Paddle {
 
     public void moveRight() {
         PADDLE_LOC_X = PADDLE_LOC_X + GameConfig.PADDLE_SPEED;
-        if (PADDLE_LOC_X > GameConfig.CANVAS_WIDTH - GameConfig.PADDLE_WIDTH ) {
+        if (PADDLE_LOC_X > GameConfig.CANVAS_WIDTH - GameConfig.PADDLE_WIDTH) {
             PADDLE_LOC_X = GameConfig.CANVAS_WIDTH - GameConfig.PADDLE_WIDTH;
+        }
     }
-}
+
     public double getPADDLE_LOC_X() {
-        
+
         return PADDLE_LOC_X;
     }
 
@@ -37,5 +38,9 @@ public class Paddle {
     public int getHeight() {
         return GameConfig.PADDLE_HIGHT;
     }
-   
+
+    public void reset() {
+        PADDLE_LOC_X = (GameConfig.CANVAS_WIDTH - GameConfig.PADDLE_WIDTH) / 2;
+    }
+
 }

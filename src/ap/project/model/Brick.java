@@ -16,6 +16,10 @@ public class Brick {
         destroyed = true;
     }
 
+    public void restore() {
+        destroyed = false;
+    }
+
     public boolean isDestroyed() {
         return destroyed;
     }

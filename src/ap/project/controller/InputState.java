@@ -28,6 +28,15 @@ public class InputState {
 
     private final AtomicBoolean launchRequested = new AtomicBoolean();
     private final AtomicBoolean pauseRequested = new AtomicBoolean();
+    private final AtomicBoolean restartRequested = new AtomicBoolean();
+
+    public void requestRestart() {
+        restartRequested.set(true);
+    }
+
+    public boolean consumeRestartRequest() {
+        return restartRequested.getAndSet(false);
+    }
 
 
     public void requestLaunch() {

@@ -52,6 +52,9 @@ public class GameEngine {
     }
 
     private void tick() {
+        if (input.consumeRestartRequest()) {
+            restart();
+        }
         if (input.consumePauseRequest()) {
             togglePause();
         }
@@ -122,5 +125,14 @@ public class GameEngine {
     private void win() {
         state = GameState.VICTORY;
         saveRecord();
+    }
+
+        private void restart() {
+        lives = GameConfig.INITIAL_LIVES;
+        score = 0;
+        grid.restoreAll();
+        paddle.reset();
+        ball.placeOn(paddle);
+        state = GameState.READY;
     }
 }
