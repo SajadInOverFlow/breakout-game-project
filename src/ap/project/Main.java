@@ -7,6 +7,7 @@ import ap.project.model.GameConfig;
 import ap.project.model.Paddle;
 import ap.project.view.GameCanvas;
 import java.awt.event.KeyEvent;
+import ap.project.model.Ball;
 
 public class Main extends GraphicsProgram {
 
@@ -26,8 +27,10 @@ public class Main extends GraphicsProgram {
     public void run() {
         fixCanvasSize();
         Paddle paddle = new Paddle();
-        GameCanvas view = new GameCanvas(getGCanvas(), paddle);
-        GameEngine engine = new GameEngine(paddle, input, view);
+        Ball ball = new Ball();
+        ball.placeOn(paddle);
+        GameCanvas view = new GameCanvas(getGCanvas(), paddle ,ball);
+        GameEngine engine = new GameEngine(paddle, ball , input, view);
         getGCanvas().requestFocus();
         try {
             engine.runLoop();

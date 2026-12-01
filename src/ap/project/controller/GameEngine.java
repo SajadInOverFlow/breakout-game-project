@@ -1,5 +1,6 @@
 package ap.project.controller;
 
+import ap.project.model.Ball;
 import ap.project.model.GameConfig;
 import ap.project.model.Paddle;
 import ap.project.view.GameCanvas;
@@ -11,11 +12,13 @@ public class GameEngine {
     private static final long NANOS_PER_TICK = NANOS_PER_SECOND / GameConfig.FPS;
 
     private final Paddle paddle;
+    private final Ball ball;
     private final InputState input;
     private final GameCanvas view;
 
-    public GameEngine(Paddle paddle, InputState input, GameCanvas view) {
+    public GameEngine(Paddle paddle, Ball ball , InputState input, GameCanvas view) {
         this.paddle = paddle;
+        this.ball = ball;
         this.input = input;
         this.view = view;
     }
@@ -40,6 +43,7 @@ public class GameEngine {
         if (input.isRightHeld() && !input.isLeftHeld()) {
             paddle.moveRight();
         }
+        ball.placeOn(paddle);
 
         view.render();
     }

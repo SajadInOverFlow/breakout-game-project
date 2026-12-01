@@ -1,5 +1,7 @@
 package ap.project.view;
 import ap.project.model.Paddle;
+import acm.graphics.GOval;
+import ap.project.model.Ball;
 
 import java.awt.Color;
 import acm.graphics.GCanvas;
@@ -14,13 +16,19 @@ public class GameCanvas {
     private final Paddle paddle;
     private final GRect paddleShape;
 
+    private static final Color BALL_COLOR = new Color(235, 240, 250);
+    private final Ball ball;
+    private final GOval ballShape;
 
-    public GameCanvas(GCanvas canvas , Paddle paddle) {
+    public GameCanvas(GCanvas canvas , Paddle paddle , Ball ball) {
         this.canvas = canvas;
         this.paddle = paddle;
+        this.ball = ball;
         this.paddleShape = new GRect(paddle.getWidth() , paddle.getHeight());
+        this.ballShape = new GOval(2 * ball.getRadius(), 2 * ball.getRadius());
         addBackground();
         addPaddle();
+        addBall();
         render();
     }
     private void addBackground() {
@@ -36,8 +44,15 @@ public class GameCanvas {
         canvas.add(paddleShape);
     }
 
+    private void addBall() {
+        ballShape.setFilled(true);
+        ballShape.setColor(BALL_COLOR);
+        canvas.add(ballShape);
+    }
+
     public void render() {
         paddleShape.setLocation(paddle.getPADDLE_LOC_X(), paddle.getPADDLE_LOC_Y());
+        ballShape.setLocation(ball.getX(), ball.getY());    
     }
 
 }
