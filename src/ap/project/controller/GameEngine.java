@@ -1,0 +1,46 @@
+package ap.project.controller;
+
+import ap.project.model.GameConfig;
+import ap.project.model.Paddle;
+import ap.project.view.GameCanvas;
+
+public class GameEngine {
+
+    private static final long NANOS_PER_SECOND = 1_000_000_000L;
+    private static final long NANOS_PER_MILLI = 1_000_000L;
+    private static final long NANOS_PER_TICK = NANOS_PER_SECOND / GameConfig.FPS;
+
+    private final Paddle paddle;
+    private final InputState input;
+    private final GameCanvas view;
+
+    public GameEngine(Paddle paddle, InputState input, GameCanvas view) {
+        this.paddle = paddle;
+        this.input = input;
+        this.view = view;
+    }
+
+    public void runLoop() throws InterruptedException {
+        long nextTick = System.nanoTime();
+        while (true) {
+            tick();
+            nextTick += NANOS_PER_TICK;
+            long remaining = nextTick - System.nanoTime();
+            if (remaining > 0) {
+                Thread.sleep(remaining / NANOS_PER_MILLI, (int) (remaining % NANOS_PER_MILLI));
+            }
+        }
+    }
+
+    private void tick() {
+        if (input.isLeftHeld() && !input.isRightHeld()) {
+            paddle.moveLeft();
+        }
+
+        if (input.isRightHeld() && !input.isLeftHeld()) {
+            paddle.moveRight();
+        }
+
+        view.render();
+    }
+}

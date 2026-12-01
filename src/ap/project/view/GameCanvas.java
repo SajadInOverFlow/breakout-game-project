@@ -36,8 +36,8 @@ public class GameCanvas {
         canvas.add(paddleShape);
     }
 
-    private void render() {
-                paddleShape.setLocation(paddle.getPADDLE_LOC_X(), paddle.getPADDLE_LOC_Y());
+    public void render() {
+        paddleShape.setLocation(paddle.getPADDLE_LOC_X(), paddle.getPADDLE_LOC_Y());
     }
 
 }

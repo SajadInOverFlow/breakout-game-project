@@ -1,11 +1,16 @@
 package ap.project;
 
 import acm.program.GraphicsProgram;
+import ap.project.controller.GameEngine;
+import ap.project.controller.InputState;
 import ap.project.model.GameConfig;
 import ap.project.model.Paddle;
 import ap.project.view.GameCanvas;
+import java.awt.event.KeyEvent;
 
 public class Main extends GraphicsProgram {
+
+    private final InputState input = new InputState();
 
     public static void main(String[] args) {
         new Main().start(args);
@@ -14,14 +19,38 @@ public class Main extends GraphicsProgram {
     @Override
     public void init() {
         setSize(GameConfig.CANVAS_WIDTH, GameConfig.CANVAS_HIGHT);
-
+        addKeyListeners();
     }
 
     @Override
     public void run() {
         fixCanvasSize();
         Paddle paddle = new Paddle();
-        new GameCanvas(getGCanvas() , paddle);
+        GameCanvas view = new GameCanvas(getGCanvas(), paddle);
+        GameEngine engine = new GameEngine(paddle, input, view);
+        try {
+            engine.runLoop();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    @Override
+    public void keyPressed(KeyEvent e) {
+        if (e.getKeyCode() == KeyEvent.VK_LEFT) {
+            input.setLeftHeld(true);
+        } else if (e.getKeyCode() == KeyEvent.VK_RIGHT) {
+            input.setRightHeld(true);
+        }
+    }
+
+    @Override
+    public void keyReleased(KeyEvent e) {
+        if (e.getKeyCode() == KeyEvent.VK_LEFT) {
+            input.setLeftHeld(false);
+        } else if (e.getKeyCode() == KeyEvent.VK_RIGHT) {
+            input.setRightHeld(false);
+        }
     }
 
     private void fixCanvasSize() {
