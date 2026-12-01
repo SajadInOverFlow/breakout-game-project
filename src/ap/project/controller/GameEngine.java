@@ -6,6 +6,8 @@ import ap.project.model.GameConfig;
 import ap.project.model.Paddle;
 import ap.project.view.GameCanvas;
 import ap.project.model.GameState;
+import ap.project.storage.HighScoreStorage;
+
 
 public class GameEngine {
 
@@ -18,6 +20,8 @@ public class GameEngine {
     private final BrickGrid grid;
     private final InputState input;
     private final GameCanvas view;
+    private final HighScoreStorage storage;
+
 
     private GameState state = GameState.READY;
 
@@ -26,12 +30,15 @@ public class GameEngine {
     private int lives = GameConfig.INITIAL_LIVES;
     private int score;
 
-    public GameEngine(Paddle paddle, Ball ball, BrickGrid grid, InputState input, GameCanvas view) {
+        public GameEngine(Paddle paddle, Ball ball, BrickGrid grid, InputState input, GameCanvas view,
+            HighScoreStorage storage) {
         this.paddle = paddle;
         this.ball = ball;
         this.grid = grid;
         this.input = input;
         this.view = view;
+        this.storage = storage;
+
     }
 
     public void runLoop() throws InterruptedException {
@@ -72,7 +79,7 @@ public class GameEngine {
                 loseLife();
 
         }
-
+        view.showStatus(lives, score, storage.loadHighScore());
         view.render();
     }
 
@@ -83,6 +90,13 @@ public class GameEngine {
             ball.placeOn(paddle);
         } else {
             state = GameState.GAME_OVER;
+            saveRecord();
+        }
+    }
+
+        private void saveRecord() {
+        if (score > storage.loadHighScore()) {
+            storage.saveHighScore(score);
         }
     }
 }

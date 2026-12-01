@@ -9,6 +9,8 @@ import ap.project.view.GameCanvas;
 import java.awt.event.KeyEvent;
 import ap.project.model.Ball;
 import ap.project.model.BrickGrid;
+import ap.project.storage.HighScoreStorage;
+import ap.project.storage.InMemoryScoreStorage;
 
 public class Main extends GraphicsProgram {
 
@@ -32,7 +34,8 @@ public class Main extends GraphicsProgram {
         ball.placeOn(paddle);
         BrickGrid grid = new BrickGrid();
         GameCanvas view = new GameCanvas(getGCanvas(), paddle, ball, grid);
-        GameEngine engine = new GameEngine(paddle, ball, grid, input, view);
+        HighScoreStorage storage = new InMemoryScoreStorage();
+        GameEngine engine = new GameEngine(paddle, ball, grid, input, view, storage);
         getGCanvas().requestFocus();
         try {
             engine.runLoop();

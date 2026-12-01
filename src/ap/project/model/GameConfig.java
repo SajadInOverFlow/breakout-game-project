@@ -29,6 +29,8 @@ public final class GameConfig {
 
     public static final int POINTS_PER_BRICK = 100;
 
+    public static final int STATUS_BAR_HEIGHT = 35;
+    
     private GameConfig() {
 
 

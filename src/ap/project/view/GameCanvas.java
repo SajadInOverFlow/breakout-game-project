@@ -7,6 +7,7 @@ import java.awt.Color;
 import acm.graphics.GCanvas;
 import acm.graphics.GRect;
 import ap.project.model.GameConfig;
+import acm.graphics.GLabel;
 
 import ap.project.model.Brick;
 import ap.project.model.BrickGrid;
@@ -35,6 +36,13 @@ public class GameCanvas {
     private final BrickGrid grid;
     private final Map<Brick, GRect> brickShapes = new LinkedHashMap<>();
 
+    private static final Color STATUS_BAR_COLOR = new Color(32, 42, 64);
+    private static final Color TEXT_COLOR = Color.WHITE;
+    private static final String STATUS_FONT = "SansSerif-bold-16";
+    private static final int STATUS_TEXT_X = 20;
+    private static final int STATUS_TEXT_Y = 23;
+    private final GLabel statusLabel = new GLabel("");
+
     public GameCanvas(GCanvas canvas , Paddle paddle , Ball ball , BrickGrid grid) {
         this.canvas = canvas;
         this.paddle = paddle;
@@ -43,6 +51,7 @@ public class GameCanvas {
         this.ballShape = new GOval(2 * ball.getRadius(), 2 * ball.getRadius());
         this.grid = grid;
         addBackground();
+        addStatusBar();
         addBricks();
         addPaddle();
         addBall();
@@ -78,6 +87,21 @@ public class GameCanvas {
             brickShapes.put(brick, shape);
             index++;
         }
+    }
+
+    private void addStatusBar() {
+        GRect bar = new GRect(0, 0, GameConfig.CANVAS_WIDTH, GameConfig.STATUS_BAR_HEIGHT);
+        bar.setFilled(true);
+        bar.setColor(STATUS_BAR_COLOR);
+        canvas.add(bar);
+
+        statusLabel.setFont(STATUS_FONT);
+        statusLabel.setColor(TEXT_COLOR);
+        canvas.add(statusLabel, STATUS_TEXT_X, STATUS_TEXT_Y);
+    }
+
+    public void showStatus(int lives, int score, int record) {
+        statusLabel.setLabel("Lives: " + lives + "     Score: " + score + "     Record: " + record);
     }
 
     public void render() {
