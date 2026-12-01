@@ -58,6 +58,8 @@ public class GameEngine {
         } else if (state == GameState.RUNNING) {
             ball.move();
             collisions.resolveWalls(ball);
+            collisions.resolvePaddle(ball, paddle);
+
         }
 
         view.render();
