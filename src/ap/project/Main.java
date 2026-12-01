@@ -12,7 +12,7 @@ public class Main extends GraphicsProgram {
     }
 
     @Override
-    public void run() {
+    public void init() {
         setSize(GameConfig.CANVAS_WIDTH, GameConfig.CANVAS_HIGHT);
 
     }
