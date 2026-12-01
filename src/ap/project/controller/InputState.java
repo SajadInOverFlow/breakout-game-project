@@ -34,10 +34,6 @@ public class InputState {
         launchRequested.set(true);
     }
 
-    public void requestPause() {
-        pauseRequested.set(true);
-    }
-
     public boolean consumeLaunchRequest() {
         return launchRequested.getAndSet(false);
     }

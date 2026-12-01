@@ -80,6 +80,7 @@ public class GameEngine {
 
         }
         view.showStatus(lives, score, storage.loadHighScore());
+        view.showMessage(state , score);
         view.render();
     }
 

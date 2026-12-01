@@ -13,6 +13,7 @@ import ap.project.model.Brick;
 import ap.project.model.BrickGrid;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import ap.project.model.GameState;
 
 public class GameCanvas {
     private static final Color BACKGROUND_COLOR = new Color(18, 24, 38);
@@ -42,6 +43,8 @@ public class GameCanvas {
     private static final int STATUS_TEXT_X = 20;
     private static final int STATUS_TEXT_Y = 23;
     private final GLabel statusLabel = new GLabel("");
+    private static final String MESSAGE_FONT = "SansSerif-bold-28";
+    private final GLabel messageLabel = new GLabel("");
 
     public GameCanvas(GCanvas canvas , Paddle paddle , Ball ball , BrickGrid grid) {
         this.canvas = canvas;
@@ -55,6 +58,7 @@ public class GameCanvas {
         addBricks();
         addPaddle();
         addBall();
+        addMessage();
         render();
     }
     private void addBackground() {
@@ -98,6 +102,34 @@ public class GameCanvas {
         statusLabel.setFont(STATUS_FONT);
         statusLabel.setColor(TEXT_COLOR);
         canvas.add(statusLabel, STATUS_TEXT_X, STATUS_TEXT_Y);
+    }
+
+    private void addMessage() {
+        messageLabel.setFont(MESSAGE_FONT);
+        messageLabel.setColor(TEXT_COLOR);
+        canvas.add(messageLabel);
+    }
+
+    public void showMessage(GameState state, int score) {
+        messageLabel.setLabel(messageFor(state, score));
+        double x = (GameConfig.CANVAS_WIDTH - messageLabel.getWidth()) / 2.0;
+        double y = (GameConfig.CANVAS_HIGHT + messageLabel.getAscent()) / 2.0;
+        messageLabel.setLocation(x, y);
+    }
+
+    private String messageFor(GameState state, int score) {
+        switch (state) {
+            case READY:
+                return "Press SPACE to start";
+            case PAUSED:
+                return "Paused - press P to continue";
+            case GAME_OVER:
+                return "Game Over Your Score : " + score;
+            case VICTORY:
+                return "Victory Is Yours Your Score : " + score;
+            default:
+                return "";
+        }
     }
 
     public void showStatus(int lives, int score, int record) {
