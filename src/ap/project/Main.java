@@ -32,7 +32,7 @@ public class Main extends GraphicsProgram {
         ball.placeOn(paddle);
         BrickGrid grid = new BrickGrid();
         GameCanvas view = new GameCanvas(getGCanvas(), paddle, ball, grid);
-        GameEngine engine = new GameEngine(paddle, ball, input, view);
+        GameEngine engine = new GameEngine(paddle, ball, grid, input, view);
         getGCanvas().requestFocus();
         try {
             engine.runLoop();

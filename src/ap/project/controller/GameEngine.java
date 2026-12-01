@@ -1,6 +1,7 @@
 package ap.project.controller;
 
 import ap.project.model.Ball;
+import ap.project.model.BrickGrid;
 import ap.project.model.GameConfig;
 import ap.project.model.Paddle;
 import ap.project.view.GameCanvas;
@@ -14,6 +15,7 @@ public class GameEngine {
 
     private final Paddle paddle;
     private final Ball ball;
+    private final BrickGrid grid;
     private final InputState input;
     private final GameCanvas view;
 
@@ -22,10 +24,12 @@ public class GameEngine {
     private final CollisionResolver collisions = new CollisionResolver();
 
     private int lives = GameConfig.INITIAL_LIVES;
+    private int score;
 
-    public GameEngine(Paddle paddle, Ball ball, InputState input, GameCanvas view) {
+    public GameEngine(Paddle paddle, Ball ball, BrickGrid grid, InputState input, GameCanvas view) {
         this.paddle = paddle;
         this.ball = ball;
+        this.grid = grid;
         this.input = input;
         this.view = view;
     }
@@ -61,6 +65,9 @@ public class GameEngine {
             ball.move();
             collisions.resolveWalls(ball);
             collisions.resolvePaddle(ball, paddle);
+            if (collisions.resolveBricks(ball, grid)) {
+                score += GameConfig.POINTS_PER_BRICK;
+            }
             if (collisions.isBelowFloor(ball))
                 loseLife();
 

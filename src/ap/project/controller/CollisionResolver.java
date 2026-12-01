@@ -1,6 +1,8 @@
 package ap.project.controller;
 
 import ap.project.model.Ball;
+import ap.project.model.Brick;
+import ap.project.model.BrickGrid;
 import ap.project.model.GameConfig;
 import ap.project.model.Paddle;
 
@@ -58,5 +60,45 @@ public class CollisionResolver {
         ball.setVY(-Math.abs(speed * Math.cos(angle)));
         ball.setY(paddle.getPADDLE_LOC_Y() - 2 * ball.getRadius());
 
+    }
+
+    public boolean resolveBricks(Ball ball, BrickGrid grid) {
+        for (Brick brick : grid.getBricks()) {
+            if (!brick.isDestroyed() && resolveBrick(ball, brick)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean resolveBrick(Ball ball, Brick brick) {
+        double diameter = 2 * ball.getRadius();
+        double overlapX = Math.min(ball.getX() + diameter, brick.getX() + brick.getWidth())
+                - Math.max(ball.getX(), brick.getX());
+        double overlapY = Math.min(ball.getY() + diameter, brick.getY() + brick.getHeight())
+                - Math.max(ball.getY(), brick.getY());
+
+        if (overlapX <= 0 || overlapY <= 0) {
+            return false;
+        }
+
+        brick.hit();
+
+        if (overlapX < overlapY) {
+            if (ball.getX() < brick.getX()) {
+                ball.setX(ball.getX() - overlapX);
+            } else {
+                ball.setX(ball.getX() + overlapX);
+            }
+            ball.reverseX();
+        } else {
+            if (ball.getY() < brick.getY()) {
+                ball.setY(ball.getY() - overlapY);
+            } else {
+                ball.setY(ball.getY() + overlapY);
+            }
+            ball.reverseY();
+        }
+        return true;
     }
 }

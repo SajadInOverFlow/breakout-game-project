@@ -27,6 +27,7 @@ public final class GameConfig {
     public static final int BRICK_LEFT = 39;
     public static final int BRICK_TOP = 60;
 
+    public static final int POINTS_PER_BRICK = 100;
 
     private GameConfig() {
 
