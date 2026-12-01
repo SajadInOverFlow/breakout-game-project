@@ -52,6 +52,8 @@ public class Main extends GraphicsProgram {
             input.setRightHeld(true);
         } else if (e.getKeyCode() == KeyEvent.VK_SPACE) {
             input.requestLaunch();
+        } else if (e.getKeyCode() == KeyEvent.VK_P) {
+            input.pressPause();
         }
     }
 
@@ -61,6 +63,8 @@ public class Main extends GraphicsProgram {
             input.setLeftHeld(false);
         } else if (e.getKeyCode() == KeyEvent.VK_RIGHT) {
             input.setRightHeld(false);
+        } else if (e.getKeyCode() == KeyEvent.VK_P) {
+            input.releasePause();
         }
     }
 

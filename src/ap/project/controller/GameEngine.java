@@ -54,12 +54,11 @@ public class GameEngine {
     }
 
     private void tick() {
-        if (input.isLeftHeld() && !input.isRightHeld()) {
-            paddle.moveLeft();
+        if (input.consumePauseRequest()) {
+            togglePause();
         }
-
-        if (input.isRightHeld() && !input.isLeftHeld()) {
-            paddle.moveRight();
+        if (state == GameState.READY || state == GameState.RUNNING) {
+            movePaddle();
         }
         boolean launch = input.consumeLaunchRequest();
         if (state == GameState.READY) {
@@ -81,6 +80,24 @@ public class GameEngine {
         }
         view.showStatus(lives, score, storage.loadHighScore());
         view.render();
+    }
+    
+    private void movePaddle() {
+        if (input.isLeftHeld() && !input.isRightHeld()) {
+            paddle.moveLeft();
+        }
+
+        if (input.isRightHeld() && !input.isLeftHeld()) {
+            paddle.moveRight();
+        }
+    }
+
+        private void togglePause() {
+        if (state == GameState.RUNNING) {
+            state = GameState.PAUSED;
+        } else if (state == GameState.PAUSED) {
+            state = GameState.RUNNING;
+        }
     }
 
     private void loseLife() {
