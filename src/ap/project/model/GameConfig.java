@@ -19,6 +19,14 @@ public final class GameConfig {
     public static final double MAX_BOUNCE_ANGLE_DEGREES = 60.0;
     public static final int INITIAL_LIVES = 3;
 
+    public static final int BRICK_ROWS = 5;
+    public static final int BRICK_COLUMNS = 8;
+    public static final int BRICK_WIDTH = 85;
+    public static final int BRICK_HEIGHT = 25;
+    public static final int BRICK_GAP = 6;
+    public static final int BRICK_LEFT = 39;
+    public static final int BRICK_TOP = 60;
+
 
     private GameConfig() {
 
