@@ -8,7 +8,6 @@ import ap.project.view.GameCanvas;
 import ap.project.model.GameState;
 import ap.project.storage.HighScoreStorage;
 
-
 public class GameEngine {
 
     private static final long NANOS_PER_SECOND = 1_000_000_000L;
@@ -22,7 +21,6 @@ public class GameEngine {
     private final GameCanvas view;
     private final HighScoreStorage storage;
 
-
     private GameState state = GameState.READY;
 
     private final CollisionResolver collisions = new CollisionResolver();
@@ -30,7 +28,7 @@ public class GameEngine {
     private int lives = GameConfig.INITIAL_LIVES;
     private int score;
 
-        public GameEngine(Paddle paddle, Ball ball, BrickGrid grid, InputState input, GameCanvas view,
+    public GameEngine(Paddle paddle, Ball ball, BrickGrid grid, InputState input, GameCanvas view,
             HighScoreStorage storage) {
         this.paddle = paddle;
         this.ball = ball;
@@ -74,14 +72,17 @@ public class GameEngine {
             if (collisions.resolveBricks(ball, grid)) {
                 score += GameConfig.POINTS_PER_BRICK;
             }
-            if (collisions.isBelowFloor(ball))
+            if (grid.isCleared()) {
+                win();
+            } else if (collisions.isBelowFloor(ball)) {
                 loseLife();
+            }
 
         }
         view.showStatus(lives, score, storage.loadHighScore());
         view.render();
     }
-    
+
     private void movePaddle() {
         if (input.isLeftHeld() && !input.isRightHeld()) {
             paddle.moveLeft();
@@ -92,7 +93,7 @@ public class GameEngine {
         }
     }
 
-        private void togglePause() {
+    private void togglePause() {
         if (state == GameState.RUNNING) {
             state = GameState.PAUSED;
         } else if (state == GameState.PAUSED) {
@@ -111,9 +112,14 @@ public class GameEngine {
         }
     }
 
-        private void saveRecord() {
+    private void saveRecord() {
         if (score > storage.loadHighScore()) {
             storage.saveHighScore(score);
         }
+    }
+
+    private void win() {
+        state = GameState.VICTORY;
+        saveRecord();
     }
 }

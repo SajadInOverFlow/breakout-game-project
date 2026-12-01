@@ -4,5 +4,6 @@ public enum GameState {
     READY,
     RUNNING,
     PAUSED,
-    GAME_OVER
+    GAME_OVER,
+    VICTORY
 }
