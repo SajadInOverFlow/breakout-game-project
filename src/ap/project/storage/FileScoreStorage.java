@@ -6,7 +6,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
-/** Keeps the record in a text file, so it survives closing the program. */
 public class FileScoreStorage implements HighScoreStorage {
 
     private final Path file;
@@ -18,7 +17,7 @@ public class FileScoreStorage implements HighScoreStorage {
     @Override
     public int loadHighScore() {
         if (!Files.exists(file)) {
-            return 0; // no record has been saved yet
+            return 0;
         }
         try {
             String text = new String(Files.readAllBytes(file), StandardCharsets.UTF_8).trim();
