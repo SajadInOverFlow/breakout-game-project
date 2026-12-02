@@ -17,3 +17,6 @@ Thumbs.db
 
 # The required library must stay tracked
 !lib/acm.jar
+
+# Saved record
+highscore.txt

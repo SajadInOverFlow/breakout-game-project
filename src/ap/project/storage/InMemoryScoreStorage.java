@@ -14,4 +14,9 @@ public class InMemoryScoreStorage implements HighScoreStorage {
     public void saveHighScore(int score) {
         highScore = score;
     }
+
+    @Override
+    public String getName() {
+        return "Memory";
+    }
 }

@@ -34,6 +34,8 @@ public final class GameConfig {
     public static final int INITIAL_LIVES = 3;
     public static final int POINTS_PER_BRICK = 100;
 
+    public static final String HIGH_SCORE_FILE = "highscore.txt";
+
     private GameConfig() {
         // no instances
     }
