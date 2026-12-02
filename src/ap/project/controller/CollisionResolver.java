@@ -5,7 +5,8 @@ import ap.project.model.Brick;
 import ap.project.model.BrickGrid;
 import ap.project.model.GameConfig;
 import ap.project.model.Paddle;
-
+import java.util.ArrayList;
+import java.util.List;
 
 public class CollisionResolver {
 
@@ -62,29 +63,65 @@ public class CollisionResolver {
 
     }
 
-    public boolean resolveBricks(Ball ball, BrickGrid grid) {
-        for (Brick brick : grid.getBricks()) {
-            if (!brick.isDestroyed() && resolveBrick(ball, brick)) {
-                return true;
+    public int resolveBricks(Ball ball, BrickGrid grid) {
+        List<Brick> touched = findTouched(ball, grid);
+        if (touched.isEmpty()) {
+            return 0;
+        }
+
+        Brick target = touched.get(0);
+        for (Brick brick : touched) {
+            if (overlapArea(ball, brick) > overlapArea(ball, target)) {
+                target = brick;
             }
         }
-        return false;
+
+        boolean sideHit = isSideHit(ball, target, touched);
+        for (Brick brick : touched) {
+            brick.hit();
+        }
+        bounceOffBrick(ball, target, sideHit);
+        return touched.size();
     }
 
-    private boolean resolveBrick(Ball ball, Brick brick) {
-        double diameter = 2 * ball.getRadius();
-        double overlapX = Math.min(ball.getX() + diameter, brick.getX() + brick.getWidth())
-                - Math.max(ball.getX(), brick.getX());
-        double overlapY = Math.min(ball.getY() + diameter, brick.getY() + brick.getHeight())
-                - Math.max(ball.getY(), brick.getY());
-
-        if (overlapX <= 0 || overlapY <= 0) {
-            return false;
+    private List<Brick> findTouched(Ball ball, BrickGrid grid) {
+        List<Brick> touched = new ArrayList<>();
+        for (Brick brick : grid.getBricks()) {
+            if (!brick.isDestroyed() && overlapArea(ball, brick) > 0) {
+                touched.add(brick);
+            }
         }
+        return touched;
+    }
 
-        brick.hit();
+    private boolean isSideHit(Ball ball, Brick target, List<Brick> touched) {
+        for (Brick other : touched) {
+            if (other != target) {
+                return other.getX() == target.getX();
+            }
+        }
+        return overlapX(ball, target) < overlapY(ball, target);
+    }
 
-        if (overlapX < overlapY) {
+    private double overlapArea(Ball ball, Brick brick) {
+        return Math.max(0, overlapX(ball, brick)) * Math.max(0, overlapY(ball, brick));
+    }
+
+    private double overlapX(Ball ball, Brick brick) {
+        return Math.min(ball.getX() + 2 * ball.getRadius(), brick.getX() + brick.getWidth())
+                - Math.max(ball.getX(), brick.getX());
+    }
+
+    private double overlapY(Ball ball, Brick brick) {
+        return Math.min(ball.getY() + 2 * ball.getRadius(), brick.getY() + brick.getHeight())
+                - Math.max(ball.getY(), brick.getY());
+    }
+
+    private void bounceOffBrick(Ball ball, Brick brick, boolean sideHit) {
+        double overlapX = overlapX(ball, brick);
+        double overlapY = overlapY(ball, brick);
+
+        if (sideHit) {
             if (ball.getX() < brick.getX()) {
                 ball.setX(ball.getX() - overlapX);
             } else {
@@ -99,6 +136,5 @@ public class CollisionResolver {
             }
             ball.reverseY();
         }
-        return true;
     }
 }

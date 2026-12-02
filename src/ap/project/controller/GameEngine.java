@@ -72,9 +72,7 @@ public class GameEngine {
             ball.move();
             collisions.resolveWalls(ball);
             collisions.resolvePaddle(ball, paddle);
-            if (collisions.resolveBricks(ball, grid)) {
-                score += GameConfig.POINTS_PER_BRICK;
-            }
+            score += collisions.resolveBricks(ball, grid) * GameConfig.POINTS_PER_BRICK;
             if (grid.isCleared()) {
                 win();
             } else if (collisions.isBelowFloor(ball)) {
