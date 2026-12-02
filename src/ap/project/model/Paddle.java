@@ -1,34 +1,39 @@
 package ap.project.model;
 
+/** The player's paddle. Moves only horizontally and stays inside the canvas. */
 public class Paddle {
 
-    private double PADDLE_LOC_X;
+    private double x;
 
     public Paddle() {
         reset();
     }
 
+    /** Puts the paddle back in the center. */
+    public void reset() {
+        x = (GameConfig.CANVAS_WIDTH - GameConfig.PADDLE_WIDTH) / 2.0;
+    }
+
     public void moveLeft() {
-        PADDLE_LOC_X = PADDLE_LOC_X - GameConfig.PADDLE_SPEED;
-        if (PADDLE_LOC_X < 0) {
-            PADDLE_LOC_X = 0;
+        x = x - GameConfig.PADDLE_SPEED;
+        if (x < 0) {
+            x = 0;
         }
     }
 
     public void moveRight() {
-        PADDLE_LOC_X = PADDLE_LOC_X + GameConfig.PADDLE_SPEED;
-        if (PADDLE_LOC_X > GameConfig.CANVAS_WIDTH - GameConfig.PADDLE_WIDTH) {
-            PADDLE_LOC_X = GameConfig.CANVAS_WIDTH - GameConfig.PADDLE_WIDTH;
+        x = x + GameConfig.PADDLE_SPEED;
+        if (x > GameConfig.CANVAS_WIDTH - GameConfig.PADDLE_WIDTH) {
+            x = GameConfig.CANVAS_WIDTH - GameConfig.PADDLE_WIDTH;
         }
     }
 
-    public double getPADDLE_LOC_X() {
-
-        return PADDLE_LOC_X;
+    public double getX() {
+        return x;
     }
 
-    public int getPADDLE_LOC_Y() {
-        return GameConfig.PADDLE_LOC_Y;
+    public int getY() {
+        return GameConfig.PADDLE_Y;
     }
 
     public int getWidth() {
@@ -36,11 +41,6 @@ public class Paddle {
     }
 
     public int getHeight() {
-        return GameConfig.PADDLE_HIGHT;
+        return GameConfig.PADDLE_HEIGHT;
     }
-
-    public void reset() {
-        PADDLE_LOC_X = (GameConfig.CANVAS_WIDTH - GameConfig.PADDLE_WIDTH) / 2;
-    }
-
 }

@@ -3,15 +3,16 @@ package ap.project;
 import acm.program.GraphicsProgram;
 import ap.project.controller.GameEngine;
 import ap.project.controller.InputState;
-import ap.project.model.GameConfig;
-import ap.project.model.Paddle;
-import ap.project.view.GameCanvas;
-import java.awt.event.KeyEvent;
 import ap.project.model.Ball;
 import ap.project.model.BrickGrid;
+import ap.project.model.GameConfig;
+import ap.project.model.Paddle;
 import ap.project.storage.HighScoreStorage;
 import ap.project.storage.InMemoryScoreStorage;
+import ap.project.view.GameCanvas;
+import java.awt.event.KeyEvent;
 
+/** Entry point. Opens the window, creates the game objects and forwards keys. */
 public class Main extends GraphicsProgram {
 
     private final InputState input = new InputState();
@@ -22,7 +23,7 @@ public class Main extends GraphicsProgram {
 
     @Override
     public void init() {
-        setSize(GameConfig.CANVAS_WIDTH, GameConfig.CANVAS_HIGHT);
+        setSize(GameConfig.CANVAS_WIDTH, GameConfig.CANVAS_HEIGHT);
         addKeyListeners();
     }
 
@@ -70,9 +71,10 @@ public class Main extends GraphicsProgram {
         }
     }
 
+    /** Enlarges the window by the space its borders and menu bar take. */
     private void fixCanvasSize() {
         int missingWidth = GameConfig.CANVAS_WIDTH - getGCanvas().getWidth();
-        int missingHeight = GameConfig.CANVAS_HIGHT - getGCanvas().getHeight();
-        setSize(GameConfig.CANVAS_WIDTH + missingWidth, GameConfig.CANVAS_HIGHT + missingHeight);
+        int missingHeight = GameConfig.CANVAS_HEIGHT - getGCanvas().getHeight();
+        setSize(GameConfig.CANVAS_WIDTH + missingWidth, GameConfig.CANVAS_HEIGHT + missingHeight);
     }
 }

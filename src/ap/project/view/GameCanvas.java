@@ -1,32 +1,25 @@
 package ap.project.view;
-import ap.project.model.Paddle;
-import acm.graphics.GOval;
-import ap.project.model.Ball;
 
-import java.awt.Color;
 import acm.graphics.GCanvas;
-import acm.graphics.GRect;
-import ap.project.model.GameConfig;
 import acm.graphics.GLabel;
-
+import acm.graphics.GOval;
+import acm.graphics.GRect;
+import ap.project.model.Ball;
 import ap.project.model.Brick;
 import ap.project.model.BrickGrid;
+import ap.project.model.GameConfig;
+import ap.project.model.GameState;
+import ap.project.model.Paddle;
+import java.awt.Color;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import ap.project.model.GameState;
 
+/** Draws the game. Contains no game logic and never changes the model. */
 public class GameCanvas {
+
     private static final Color BACKGROUND_COLOR = new Color(18, 24, 38);
-    private final GCanvas canvas;
-    
     private static final Color PADDLE_COLOR = new Color(240, 180, 60);
-    private final Paddle paddle;
-    private final GRect paddleShape;
-
     private static final Color BALL_COLOR = new Color(235, 240, 250);
-    private final Ball ball;
-    private final GOval ballShape;
-
     private static final Color[] BRICK_COLORS = {
         new Color(72, 187, 170),
         new Color(94, 129, 244),
@@ -34,25 +27,31 @@ public class GameCanvas {
         new Color(230, 110, 140),
         new Color(120, 190, 90)
     };
-    private final BrickGrid grid;
-    private final Map<Brick, GRect> brickShapes = new LinkedHashMap<>();
-
     private static final Color STATUS_BAR_COLOR = new Color(32, 42, 64);
     private static final Color TEXT_COLOR = Color.WHITE;
     private static final String STATUS_FONT = "SansSerif-bold-16";
+    private static final String MESSAGE_FONT = "SansSerif-bold-28";
     private static final int STATUS_TEXT_X = 20;
     private static final int STATUS_TEXT_Y = 23;
+
+    private final GCanvas canvas;
+    private final Paddle paddle;
+    private final Ball ball;
+    private final BrickGrid grid;
+
+    private final GRect paddleShape;
+    private final GOval ballShape;
+    private final Map<Brick, GRect> brickShapes = new LinkedHashMap<>();
     private final GLabel statusLabel = new GLabel("");
-    private static final String MESSAGE_FONT = "SansSerif-bold-28";
     private final GLabel messageLabel = new GLabel("");
 
-    public GameCanvas(GCanvas canvas , Paddle paddle , Ball ball , BrickGrid grid) {
+    public GameCanvas(GCanvas canvas, Paddle paddle, Ball ball, BrickGrid grid) {
         this.canvas = canvas;
         this.paddle = paddle;
         this.ball = ball;
-        this.paddleShape = new GRect(paddle.getWidth() , paddle.getHeight());
-        this.ballShape = new GOval(2 * ball.getRadius(), 2 * ball.getRadius());
         this.grid = grid;
+        this.paddleShape = new GRect(paddle.getWidth(), paddle.getHeight());
+        this.ballShape = new GOval(2 * ball.getRadius(), 2 * ball.getRadius());
         addBackground();
         addStatusBar();
         addBricks();
@@ -61,8 +60,9 @@ public class GameCanvas {
         addMessage();
         render();
     }
+
     private void addBackground() {
-        GRect background = new GRect(0, 0, GameConfig.CANVAS_WIDTH, GameConfig.CANVAS_HIGHT);
+        GRect background = new GRect(0, 0, GameConfig.CANVAS_WIDTH, GameConfig.CANVAS_HEIGHT);
         background.setFilled(true);
         background.setColor(BACKGROUND_COLOR);
         canvas.add(background);
@@ -113,7 +113,7 @@ public class GameCanvas {
     public void showMessage(GameState state, int score) {
         messageLabel.setLabel(messageFor(state, score));
         double x = (GameConfig.CANVAS_WIDTH - messageLabel.getWidth()) / 2.0;
-        double y = (GameConfig.CANVAS_HIGHT + messageLabel.getAscent()) / 2.0;
+        double y = (GameConfig.CANVAS_HEIGHT + messageLabel.getAscent()) / 2.0;
         messageLabel.setLocation(x, y);
     }
 
@@ -136,13 +136,12 @@ public class GameCanvas {
         statusLabel.setLabel("Lives: " + lives + "     Score: " + score + "     Record: " + record);
     }
 
+    /** Moves the shapes to where the model says they are. */
     public void render() {
-        paddleShape.setLocation(paddle.getPADDLE_LOC_X(), paddle.getPADDLE_LOC_Y());
-        ballShape.setLocation(ball.getX(), ball.getY());    
+        paddleShape.setLocation(paddle.getX(), paddle.getY());
+        ballShape.setLocation(ball.getX(), ball.getY());
         for (Brick brick : grid.getBricks()) {
             brickShapes.get(brick).setVisible(!brick.isDestroyed());
-
         }
     }
-
 }

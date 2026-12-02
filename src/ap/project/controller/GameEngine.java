@@ -3,11 +3,12 @@ package ap.project.controller;
 import ap.project.model.Ball;
 import ap.project.model.BrickGrid;
 import ap.project.model.GameConfig;
-import ap.project.model.Paddle;
-import ap.project.view.GameCanvas;
 import ap.project.model.GameState;
+import ap.project.model.Paddle;
 import ap.project.storage.HighScoreStorage;
+import ap.project.view.GameCanvas;
 
+/** Runs the game: reads input, updates the model, then asks the view to draw. */
 public class GameEngine {
 
     private static final long NANOS_PER_SECOND = 1_000_000_000L;
@@ -20,11 +21,9 @@ public class GameEngine {
     private final InputState input;
     private final GameCanvas view;
     private final HighScoreStorage storage;
-
-    private GameState state = GameState.READY;
-
     private final CollisionResolver collisions = new CollisionResolver();
 
+    private GameState state = GameState.READY;
     private int lives = GameConfig.INITIAL_LIVES;
     private int score;
 
@@ -36,7 +35,6 @@ public class GameEngine {
         this.input = input;
         this.view = view;
         this.storage = storage;
-
     }
 
     public void runLoop() throws InterruptedException {
@@ -51,16 +49,19 @@ public class GameEngine {
         }
     }
 
+    /** One step of the game, 60 times per second. */
     private void tick() {
         if (input.consumeRestartRequest()) {
             restart();
         }
+
         if (input.consumePauseRequest()) {
             togglePause();
         }
         if (state == GameState.READY || state == GameState.RUNNING) {
             movePaddle();
         }
+
         boolean launch = input.consumeLaunchRequest();
         if (state == GameState.READY) {
             ball.placeOn(paddle);
@@ -78,10 +79,10 @@ public class GameEngine {
             } else if (collisions.isBelowFloor(ball)) {
                 loseLife();
             }
-
         }
+
         view.showStatus(lives, score, storage.loadHighScore());
-        view.showMessage(state , score);
+        view.showMessage(state, score);
         view.render();
     }
 
@@ -125,7 +126,7 @@ public class GameEngine {
         saveRecord();
     }
 
-        private void restart() {
+    private void restart() {
         lives = GameConfig.INITIAL_LIVES;
         score = 0;
         grid.restoreAll();

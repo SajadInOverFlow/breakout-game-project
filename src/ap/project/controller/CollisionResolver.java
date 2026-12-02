@@ -8,11 +8,12 @@ import ap.project.model.Paddle;
 import java.util.ArrayList;
 import java.util.List;
 
+/** Finds the ball's collisions and resolves them. Holds no state. */
 public class CollisionResolver {
 
-
+    /** True when the ball's bottom edge has passed the bottom of the canvas. */
     public boolean isBelowFloor(Ball ball) {
-        return ball.getY() + 2 * ball.getRadius() > GameConfig.CANVAS_HIGHT;
+        return ball.getY() + 2 * ball.getRadius() > GameConfig.CANVAS_HEIGHT;
     }
 
     public void resolveWalls(Ball ball) {
@@ -27,6 +28,7 @@ public class CollisionResolver {
             ball.setX(maxX);
             ball.reverseX();
         }
+
         if (ball.getY() < 0) {
             ball.setY(0);
             ball.reverseY();
@@ -34,35 +36,35 @@ public class CollisionResolver {
     }
 
     public void resolvePaddle(Ball ball, Paddle paddle) {
-        if (ball.getVY() > 0 && overlaps(ball, paddle)) {
+        if (ball.getVy() > 0 && overlaps(ball, paddle)) {
             bounceOffPaddle(ball, paddle);
         }
-        
     }
 
     private boolean overlaps(Ball ball, Paddle paddle) {
         double diameter = 2 * ball.getRadius();
-        return ball.getX() < paddle.getPADDLE_LOC_X() + paddle.getWidth()
-                && ball.getX() + diameter > paddle.getPADDLE_LOC_X() &&
-                ball.getY() < paddle.getPADDLE_LOC_Y() + paddle.getHeight()
-                && ball.getY() + diameter > paddle.getPADDLE_LOC_Y();
+        return ball.getX() < paddle.getX() + paddle.getWidth()
+                && ball.getX() + diameter > paddle.getX()
+                && ball.getY() < paddle.getY() + paddle.getHeight()
+                && ball.getY() + diameter > paddle.getY();
     }
 
+    /** The spec's angled bounce: the farther from the center, the sharper the angle. */
     private void bounceOffPaddle(Ball ball, Paddle paddle) {
         double halfWidth = paddle.getWidth() / 2.0;
-        double paddleCenter = paddle.getPADDLE_LOC_X() + halfWidth;
+        double paddleCenter = paddle.getX() + halfWidth;
         double ballCenter = ball.getX() + ball.getRadius();
         double offset = (ballCenter - paddleCenter) / halfWidth;
         offset = Math.max(-1.0, Math.min(1.0, offset));
 
         double angle = offset * Math.toRadians(GameConfig.MAX_BOUNCE_ANGLE_DEGREES);
-        double speed = Math.hypot(ball.getVX(), ball.getVY());
-        ball.setVX(speed * Math.sin(angle));
-        ball.setVY(-Math.abs(speed * Math.cos(angle)));
-        ball.setY(paddle.getPADDLE_LOC_Y() - 2 * ball.getRadius());
-
+        double speed = Math.hypot(ball.getVx(), ball.getVy());
+        ball.setVx(speed * Math.sin(angle));
+        ball.setVy(-Math.abs(speed * Math.cos(angle)));
+        ball.setY(paddle.getY() - 2 * ball.getRadius());
     }
 
+    /** Destroys every touched brick, bounces once, and returns how many were hit. */
     public int resolveBricks(Ball ball, BrickGrid grid) {
         List<Brick> touched = findTouched(ball, grid);
         if (touched.isEmpty()) {
@@ -94,6 +96,7 @@ public class CollisionResolver {
         return touched;
     }
 
+    /** Two stacked bricks mean a side hit; side by side means top or bottom. */
     private boolean isSideHit(Ball ball, Brick target, List<Brick> touched) {
         for (Brick other : touched) {
             if (other != target) {

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/** All the bricks of the game. */
 public class BrickGrid {
 
     private final List<Brick> bricks = new ArrayList<>();
@@ -22,6 +23,7 @@ public class BrickGrid {
         return Collections.unmodifiableList(bricks);
     }
 
+    /** True when every brick is destroyed. */
     public boolean isCleared() {
         for (Brick brick : bricks) {
             if (!brick.isDestroyed()) {
@@ -33,9 +35,7 @@ public class BrickGrid {
 
     public void restoreAll() {
         for (Brick brick : bricks) {
-            if (brick.isDestroyed()) {
-                brick.restore();
-            }
+            brick.restore();
         }
     }
 }
