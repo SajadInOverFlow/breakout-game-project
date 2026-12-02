@@ -36,6 +36,9 @@ public final class GameConfig {
 
     public static final String HIGH_SCORE_FILE = "highscore.txt";
 
+    public static final int STRONG_BRICK_ROWS = 2;
+    public static final int STRONG_BRICK_HITS = 2;
+
     private GameConfig() {
         // no instances
     }

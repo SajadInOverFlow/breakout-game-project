@@ -142,7 +142,9 @@ public class GameCanvas {
         paddleShape.setLocation(paddle.getX(), paddle.getY());
         ballShape.setLocation(ball.getX(), ball.getY());
         for (Brick brick : grid.getBricks()) {
-            brickShapes.get(brick).setVisible(!brick.isDestroyed());
+            GRect shape = brickShapes.get(brick);
+            shape.setVisible(!brick.isDestroyed());
+            shape.setFilled(!brick.isDamaged());
         }
     }
 }

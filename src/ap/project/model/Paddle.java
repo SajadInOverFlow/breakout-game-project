@@ -1,6 +1,5 @@
 package ap.project.model;
 
-/** The player's paddle. Moves only horizontally and stays inside the canvas. */
 public class Paddle {
 
     private double x;
@@ -9,7 +8,6 @@ public class Paddle {
         reset();
     }
 
-    /** Puts the paddle back in the center. */
     public void reset() {
         x = (GameConfig.CANVAS_WIDTH - GameConfig.PADDLE_WIDTH) / 2.0;
     }

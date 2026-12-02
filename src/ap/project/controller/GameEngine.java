@@ -8,7 +8,6 @@ import ap.project.model.Paddle;
 import ap.project.storage.HighScoreStorage;
 import ap.project.view.GameCanvas;
 
-/** Runs the game: reads input, updates the model, then asks the view to draw. */
 public class GameEngine {
 
     private static final long NANOS_PER_SECOND = 1_000_000_000L;

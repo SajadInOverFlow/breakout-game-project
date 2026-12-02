@@ -79,11 +79,15 @@ public class CollisionResolver {
         }
 
         boolean sideHit = isSideHit(ball, target, touched);
+        int destroyed = 0;
         for (Brick brick : touched) {
             brick.hit();
+            if (brick.isDestroyed()) {
+                destroyed++;
+            }
         }
         bounceOffBrick(ball, target, sideHit);
-        return touched.size();
+        return destroyed;
     }
 
     private List<Brick> findTouched(Ball ball, BrickGrid grid) {

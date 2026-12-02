@@ -75,7 +75,6 @@ public class Main extends GraphicsProgram {
         }
     }
 
-    /** Enlarges the window by the space its borders and menu bar take. */
     private void fixCanvasSize() {
         int missingWidth = GameConfig.CANVAS_WIDTH - getGCanvas().getWidth();
         int missingHeight = GameConfig.CANVAS_HEIGHT - getGCanvas().getHeight();
