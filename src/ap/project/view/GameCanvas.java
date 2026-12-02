@@ -117,6 +117,11 @@ public class GameCanvas {
         messageLabel.setLocation(x, y);
     }
 
+    public void showStatus(int lives, int score, int record, String storageName) {
+        statusLabel.setLabel("Lives: " + lives + "     Score: " + score + "     Record: " + record
+                + "     Storage: " + storageName + " (S)");
+    }
+
     private String messageFor(GameState state, int score) {
         switch (state) {
             case READY:
@@ -130,10 +135,6 @@ public class GameCanvas {
             default:
                 return "";
         }
-    }
-
-    public void showStatus(int lives, int score, int record) {
-        statusLabel.setLabel("Lives: " + lives + "     Score: " + score + "     Record: " + record);
     }
 
     /** Moves the shapes to where the model says they are. */

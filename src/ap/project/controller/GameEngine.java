@@ -81,7 +81,7 @@ public class GameEngine {
             }
         }
 
-        view.showStatus(lives, score, storage.loadHighScore());
+        view.showStatus(lives, score, storage.loadHighScore(), storage.getName());
         view.showMessage(state, score);
         view.render();
     }

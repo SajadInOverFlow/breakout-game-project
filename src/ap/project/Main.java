@@ -7,8 +7,9 @@ import ap.project.model.Ball;
 import ap.project.model.BrickGrid;
 import ap.project.model.GameConfig;
 import ap.project.model.Paddle;
-import ap.project.storage.HighScoreStorage;
+import ap.project.storage.FileScoreStorage;
 import ap.project.storage.InMemoryScoreStorage;
+import ap.project.storage.SwitchableScoreStorage;
 import ap.project.view.GameCanvas;
 import java.awt.event.KeyEvent;
 
@@ -16,6 +17,8 @@ import java.awt.event.KeyEvent;
 public class Main extends GraphicsProgram {
 
     private final InputState input = new InputState();
+    private final SwitchableScoreStorage storage = new SwitchableScoreStorage(
+            new InMemoryScoreStorage(), new FileScoreStorage(GameConfig.HIGH_SCORE_FILE));
 
     public static void main(String[] args) {
         new Main().start(args);
@@ -35,7 +38,6 @@ public class Main extends GraphicsProgram {
         ball.placeOn(paddle);
         BrickGrid grid = new BrickGrid();
         GameCanvas view = new GameCanvas(getGCanvas(), paddle, ball, grid);
-        HighScoreStorage storage = new InMemoryScoreStorage();
         GameEngine engine = new GameEngine(paddle, ball, grid, input, view, storage);
         getGCanvas().requestFocus();
         try {
@@ -55,6 +57,8 @@ public class Main extends GraphicsProgram {
             input.requestLaunch();
         } else if (e.getKeyCode() == KeyEvent.VK_P) {
             input.pressPause();
+        } else if (e.getKeyCode() == KeyEvent.VK_S) {
+            storage.switchStorage();
         }
     }
 
