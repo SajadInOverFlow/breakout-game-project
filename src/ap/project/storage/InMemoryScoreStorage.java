@@ -1,6 +1,5 @@
 package ap.project.storage;
 
-/** Keeps the record in memory. It is lost when the program closes. */
 public class InMemoryScoreStorage implements HighScoreStorage {
 
     private int highScore;

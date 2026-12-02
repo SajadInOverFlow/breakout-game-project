@@ -13,7 +13,6 @@ import ap.project.storage.SwitchableScoreStorage;
 import ap.project.view.GameCanvas;
 import java.awt.event.KeyEvent;
 
-/** Entry point. Opens the window, creates the game objects and forwards keys. */
 public class Main extends GraphicsProgram {
 
     private final InputState input = new InputState();

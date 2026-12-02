@@ -2,10 +2,6 @@ package ap.project.controller;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/**
- * Keyboard state shared between the key listener thread and the game loop.
- * Arrows are held keys; Space, P and R are one-time requests.
- */
 public class InputState {
 
     private volatile boolean leftHeld;
@@ -40,7 +36,6 @@ public class InputState {
         return launchRequested.getAndSet(false);
     }
 
-    /** Counts only the first press, not the repeats while P is held. */
     public void pressPause() {
         if (!pauseKeyDown) {
             pauseKeyDown = true;

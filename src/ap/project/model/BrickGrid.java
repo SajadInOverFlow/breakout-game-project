@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** All the bricks of the game. */
 public class BrickGrid {
 
     private final List<Brick> bricks = new ArrayList<>();

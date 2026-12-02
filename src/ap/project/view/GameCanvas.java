@@ -14,7 +14,6 @@ import java.awt.Color;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Draws the game. Contains no game logic and never changes the model. */
 public class GameCanvas {
 
     private static final Color BACKGROUND_COLOR = new Color(18, 24, 38);
@@ -137,7 +136,6 @@ public class GameCanvas {
         }
     }
 
-    /** Moves the shapes to where the model says they are. */
     public void render() {
         paddleShape.setLocation(paddle.getX(), paddle.getY());
         ballShape.setLocation(ball.getX(), ball.getY());

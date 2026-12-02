@@ -48,7 +48,6 @@ public class GameEngine {
         }
     }
 
-    /** One step of the game, 60 times per second. */
     private void tick() {
         if (input.consumeRestartRequest()) {
             restart();

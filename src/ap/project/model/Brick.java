@@ -1,6 +1,5 @@
 package ap.project.model;
 
-/** One brick. It never moves, and one hit destroys it. */
 public class Brick {
 
     private final int x;
